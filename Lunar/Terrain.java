@@ -1,59 +1,75 @@
+import java.awt.*;
 import java.util.Random;
-
+ 
 public class Terrain
 {
-    private int[] ground; //SAdsada
-    private int platformCenter = 50;
-    private int platformWidth = 10;
-
+    // 80 stlpcov, kazdy siroky 10 pixelov = 800 pixelov
+    int[] ground = new int[80];
+ 
+    // plosina je v stlpcoch 35 az 44 (x = 350 az 450)
+    int platformStart = 35;
+    int platformEnd = 44;
+    int platformHeight = 100;
+ 
     public Terrain()
     {
-        ground = new int[100];
-
         Random r = new Random();
-
-        int h = 20;
-
-        for(int i = 0; i < ground.length; i++)
+        int h = 100;
+ 
+        for (int i = 0; i < ground.length; i++)
         {
-            if(i >= platformCenter - platformWidth / 2 &&
-               i <= platformCenter + platformWidth / 2)
+            if (i >= platformStart && i <= platformEnd)
             {
-                ground[i] = h;
+                // plosina je rovna
+                ground[i] = platformHeight;
             }
             else
             {
-                h += r.nextInt(5) - 2;
-
-                if(h < 5)
-                    h = 5;
-
-                if(h > 40)
-                    h = 40;
-
+                // vyska sa trochu nahodne zmeni
+                h = h + r.nextInt(41) - 20;
+ 
+                if (h < 60)
+                    h = 60;
+                if (h > 250)
+                    h = 250;
+ 
                 ground[i] = h;
             }
         }
     }
-
-    public int getHeight(int x)
+ 
+    // vrati y suradnicu povrchu zeme na danom x
+    public int getSurfaceY(double x)
     {
-        if(x < 0)
-            x = 0;
-
-        if(x >= ground.length)
-            x = ground.length - 1;
-
-        return ground[x];
+        int stlpec = (int) (x / 10);
+ 
+        if (stlpec < 0)
+            stlpec = 0;
+        if (stlpec > 79)
+            stlpec = 79;
+ 
+        return 600 - ground[stlpec];
     }
-
-    public int getPlatformCenter()
+ 
+    // je dane x nad plosinou?
+    public boolean isOnPlatform(double x)
     {
-        return platformCenter;
+        return x >= platformStart * 10 && x <= (platformEnd + 1) * 10;
     }
-
-    public int getPlatformWidth()
+ 
+    public void draw(Graphics g)
     {
-        return platformWidth;
+        for (int i = 0; i < ground.length; i++)
+        {
+            g.setColor(Color.GRAY);
+            g.fillRect(i * 10, 600 - ground[i], 10, ground[i]);
+ 
+            // plosina sa vykresli modra
+            if (i >= platformStart && i <= platformEnd)
+            {
+                g.setColor(Color.BLUE);
+                g.fillRect(i * 10, 600 - ground[i], 10, 5);
+            }
+        }
     }
 }
