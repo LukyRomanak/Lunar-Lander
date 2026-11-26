@@ -1,5 +1,4 @@
-public class Lander
-{
+public class Lander {
     double x = 400;
     double y = 100;
 
@@ -10,30 +9,29 @@ public class Lander
 
     boolean alive = true;
     boolean landed = false;
+
 //lukas
-    public void update()
-    {
+
+
+    public void update() {
         x += xVel;
         y += yVel;
 
         yVel += 0.05; // gravitacia
     }
 
-    public void thrust()
-    {
+    public void thrust() {
         double power = 0.1;
 
         xVel += power * Math.sin(Math.toRadians(angle));
         yVel -= power * Math.cos(Math.toRadians(angle));
     }
 
-    public void rotateLeft()
-    {
+    public void rotateLeft() {
         angle -= 5;
     }
 
-    public void rotateRight()
-    {
+    public void rotateRight() {
         angle += 5;
     }
 }
