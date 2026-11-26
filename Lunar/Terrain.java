@@ -2,7 +2,7 @@ import java.util.Random;
 
 public class Terrain
 {
-    private int[] ground;
+    private int[] ground; //SAdsada
     private int platformCenter = 50;
     private int platformWidth = 10;
 
