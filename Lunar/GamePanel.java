@@ -2,21 +2,19 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 
-public class GamePanel extends JPanel
-        implements ActionListener, KeyListener
+public class GamePanel extends JPanel implements ActionListener, KeyListener
 {
-    private Lander lander;
+    Lander lander = new Lander();
+    Terrain terrain = new Terrain();
+    Timer timer;
 
-    private Timer timer;
-
-    private int platformX = 350;
-    private int platformWidth = 100;
-    private int groundY = 500;
+    // Ci je klavesa prave stlacena
+    boolean left = false;
+    boolean right = false;
+    boolean up = false;
 
     public GamePanel()
     {
-        lander = new Lander();
-
         setFocusable(true);
         addKeyListener(this);
 
@@ -24,116 +22,119 @@ public class GamePanel extends JPanel
         timer.start();
     }
 
-    @Override
+    // vola sa kazdych 20 ms
     public void actionPerformed(ActionEvent e)
     {
-        if(!lander.alive || lander.landed)
+        if (lander.alive && !lander.landed)
         {
-            repaint();
-            return;
+            if (left)
+                lander.rotateLeft();
+            if (right)
+                lander.rotateRight();
+            if (up)
+                lander.thrust();
+
+            lander.update();
+            checkLanding();
         }
-
-        lander.update();
-
-        checkLanding();
 
         repaint();
     }
 
-    private void checkLanding()
+    void checkLanding()
     {
-        if(lander.y >= groundY - 10)
+        // vyletel mimo obrazovky
+        if (lander.x < 0 || lander.x > 800 || lander.y < 0)
         {
-            boolean safe =
-                    Math.abs(lander.yVel) < 2 &&
-                    Math.abs(lander.xVel) < 1 &&
-                    Math.abs(lander.angle) < 10 &&
-                    lander.x >= platformX &&
-                    lander.x <= platformX + platformWidth;
+            lander.alive = false;
+        }
 
-            if(safe)
-            {
+        // dotkol sa zeme (spodok rakety je y + 10)
+        if (lander.y + 10 >= terrain.getSurfaceY(lander.x))
+        {
+            boolean pomaly = Math.abs(lander.yVel) < 2 && Math.abs(lander.xVel) < 1;
+            boolean rovno = Math.abs(lander.angle) < 10;
+            boolean naPlosine = terrain.isOnPlatform(lander.x);
+
+            if (pomaly && rovno && naPlosine)
                 lander.landed = true;
-            }
             else
-            {
                 lander.alive = false;
-            }
         }
     }
 
-    @Override
-    protected void paintComponent(Graphics g)
+    public void paintComponent(Graphics g)
     {
         super.paintComponent(g);
 
+        // pozadie
         g.setColor(Color.BLACK);
         g.fillRect(0, 0, getWidth(), getHeight());
 
-        g.setColor(Color.GRAY);
-        g.fillRect(0, groundY, getWidth(), 100);
+        // zem
+        terrain.draw(g);
 
-        g.setColor(Color.BLUE);
-        g.fillRect(platformX, groundY - 5,
-                platformWidth, 5);
-
-        Graphics2D g2 =
-                (Graphics2D) g.create();
-
+        // raketa (otocena podla uhla)
+        Graphics2D g2 = (Graphics2D) g.create();
         g2.translate(lander.x, lander.y);
         g2.rotate(Math.toRadians(lander.angle));
 
-        if(lander.landed)
+        // plamen z motora
+        if (up && lander.alive && !lander.landed)
+        {
+            g2.setColor(Color.ORANGE);
+            g2.fillRect(-4, 10, 8, 12);
+        }
+
+        if (lander.landed)
             g2.setColor(Color.GREEN);
-        else if(!lander.alive)
+        else if (!lander.alive)
             g2.setColor(Color.RED);
         else
             g2.setColor(Color.WHITE);
 
         g2.fillRect(-10, -10, 20, 20);
-
         g2.dispose();
 
+        // texty
         g.setColor(Color.WHITE);
+        g.drawString("Rychlost: " + (int) (lander.yVel * 10) / 10.0, 10, 20);
+        g.drawString("Sipky: lietanie, R: restart", 10, 40);
 
-        if(lander.landed)
-        {
-            g.drawString(
-                "USPESNE PRISTATIE!",
-                320,
-                50
-            );
-        }
+        if (lander.landed)
+            g.drawString("USPESNE PRISTATIE!", 320, 50);
 
-        if(!lander.alive)
-        {
-            g.drawString(
-                "GAME OVER!",
-                350,
-                50
-            );
-        }
+        if (!lander.alive)
+            g.drawString("GAME OVER!", 350, 50);
     }
 
-    @Override
     public void keyPressed(KeyEvent e)
     {
-        if(e.getKeyCode() == KeyEvent.VK_LEFT)
-            lander.rotateLeft();
+        if (e.getKeyCode() == KeyEvent.VK_LEFT)
+            left = true;
+        if (e.getKeyCode() == KeyEvent.VK_RIGHT)
+            right = true;
+        if (e.getKeyCode() == KeyEvent.VK_UP)
+            up = true;
 
-        if(e.getKeyCode() == KeyEvent.VK_RIGHT)
-            lander.rotateRight();
-
-        if(e.getKeyCode() == KeyEvent.VK_UP)
-            lander.thrust();
+        // restart hry (novy lander aj novy teren)
+        if (e.getKeyCode() == KeyEvent.VK_R)
+        {
+            lander = new Lander();
+            terrain = new Terrain();
+        }
     }
 
-    @Override
     public void keyReleased(KeyEvent e)
     {
+        if (e.getKeyCode() == KeyEvent.VK_LEFT)
+            left = false;
+        if (e.getKeyCode() == KeyEvent.VK_RIGHT)
+            right = false;
+        if (e.getKeyCode() == KeyEvent.VK_UP)
+            up = false;
     }
 
-    @Override
     public void keyTyped(KeyEvent e)
     {
     }
