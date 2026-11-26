@@ -10,7 +10,7 @@ public class Lander
 
     boolean alive = true;
     boolean landed = false;
-
+//lukas
     public void update()
     {
         x += xVel;
