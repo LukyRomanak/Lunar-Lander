@@ -8,7 +8,7 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener
     Terrain terrain = new Terrain();
     Timer timer;
 
-    // Ci je klavesa prave stlacena
+    // ci je klavesa prave stlacena
     boolean left = false;
     boolean right = false;
     boolean up = false;
@@ -50,11 +50,11 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener
         }
 
         // dotkol sa zeme (spodok rakety je y + 10)
-        if (lander.y + 10 >= terrain.getSurfaceY(lander.x))
+        if (lander.y + 10 >= terrain.getSurfaceY((int) lander.x))
         {
             boolean pomaly = Math.abs(lander.yVel) < 2 && Math.abs(lander.xVel) < 1;
             boolean rovno = Math.abs(lander.angle) < 10;
-            boolean naPlosine = terrain.isOnPlatform(lander.x);
+            boolean naPlosine = terrain.isOnPlatform((int) lander.x);
 
             if (pomaly && rovno && naPlosine)
                 lander.landed = true;

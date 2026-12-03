@@ -1,4 +1,5 @@
-public class Lander {
+public class Lander
+{
     double x = 400;
     double y = 100;
 
@@ -10,37 +11,29 @@ public class Lander {
     boolean alive = true;
     boolean landed = false;
 
-    private final double GRAVITY = 0.1;
-    private final double THRUST_POWER = 0.2;
-    private final double FRICTION = 0.99;
+    // pohyb a gravitacia
+    public void update()
+    {
+        x = x + xVel;
+        y = y + yVel;
 
-    public void update() {
-        if (alive && !landed) {
-            yVel += GRAVITY;
-
-            xVel *= FRICTION;
-            yVel *= FRICTION;
-
-            x += xVel;
-            y += yVel;
-
-            if (x < 0 || x > 800 || y < 0 || y > 600) {
-                alive = false; // Lander opustil obrazovku
-            }
-        }
+        yVel = yVel + 0.05;
     }
 
-    public void thrust() {
-
-        xVel += THRUST_POWER * Math.sin(Math.toRadians(angle));
-        yVel -= THRUST_POWER * Math.cos(Math.toRadians(angle));
+    // motor - zrychli raketu smerom, kam je natocena
+    public void thrust()
+    {
+        xVel = xVel + 0.1 * Math.sin(Math.toRadians(angle));
+        yVel = yVel - 0.1 * Math.cos(Math.toRadians(angle));
     }
 
-    public void rotateLeft() {
-        angle -= 5;
+    public void rotateLeft()
+    {
+        angle = angle - 3;
     }
 
-    public void rotateRight() {
-        angle += 5;
+    public void rotateRight()
+    {
+        angle = angle + 3;
     }
 }

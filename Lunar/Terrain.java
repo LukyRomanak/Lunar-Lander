@@ -14,7 +14,7 @@ public class Terrain
         this.ground = new int[800];
 
         Random r = new Random();
-        //nieèo na generovanie toho
+        //nieo na generovanie toho
         platformCenter = r.nextInt(400) + 200;
         platformWidth = 80;
         
