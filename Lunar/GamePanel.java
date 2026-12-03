@@ -41,7 +41,7 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener
         repaint();
     }
 
-    void checkLanding()
+    public void checkLanding()
     {
         // vyletel mimo obrazovky
         if (lander.x < 0 || lander.x > 800 || lander.y < 0)
