@@ -1,5 +1,4 @@
-public class Lander
-{
+public class Lander {
     double x = 400;
     double y = 100;
 
@@ -11,29 +10,37 @@ public class Lander
     boolean alive = true;
     boolean landed = false;
 
-    public void update()
-    {
-        x += xVel;
-        y += yVel;
+    private final double GRAVITY = 0.1;
+    private final double THRUST_POWER = 0.2;
+    private final double FRICTION = 0.99;
 
-        yVel += 0.05; // gravitacia
+    public void update() {
+        if (alive && !landed) {
+            yVel += GRAVITY;
+
+            xVel *= FRICTION;
+            yVel *= FRICTION;
+
+            x += xVel;
+            y += yVel;
+
+            if (x < 0 || x > 800 || y < 0 || y > 600) {
+                alive = false; // Lander opustil obrazovku
+            }
+        }
     }
 
-    public void thrust()
-    {
-        double power = 0.1;
+    public void thrust() {
 
-        xVel += power * Math.sin(Math.toRadians(angle));
-        yVel -= power * Math.cos(Math.toRadians(angle));
+        xVel += THRUST_POWER * Math.sin(Math.toRadians(angle));
+        yVel -= THRUST_POWER * Math.cos(Math.toRadians(angle));
     }
 
-    public void rotateLeft()
-    {
+    public void rotateLeft() {
         angle -= 5;
     }
 
-    public void rotateRight()
-    {
+    public void rotateRight() {
         angle += 5;
     }
 }
