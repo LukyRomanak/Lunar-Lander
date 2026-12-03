@@ -1,8 +1,11 @@
 import javax.swing.JFrame;
 
-public class Main
-{
-    public static void main(String[] args)
+public class Main {
+    public Main() {
+        this.zapniHru();
+    }
+    
+    private static void zapniHru()
     {
         JFrame window = new JFrame("Lunar Lander");
 
