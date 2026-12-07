@@ -1,3 +1,7 @@
+/** 
+* Táto trieda slúži na ovládanie a pohyb rakety.
+*/
+
 public class Lander
 {
     double x = 400;
@@ -11,7 +15,9 @@ public class Lander
     boolean alive = true;
     boolean landed = false;
 
-    // pohyb a gravitacia
+    /** 
+     * Konštruktor ktorý nastaví súradnice rakety.
+    */
     public void update()
     {
         x = x + xVel;
@@ -20,18 +26,26 @@ public class Lander
         yVel = yVel + 0.05;
     }
 
-    // motor - zrychli raketu smerom, kam je natocena
+    /** 
+     * Metóda ktorá zrychľuje pohyb rakety.
+    */
     public void thrust()
     {
         xVel = xVel + 0.1 * Math.sin(Math.toRadians(angle));
         yVel = yVel - 0.1 * Math.cos(Math.toRadians(angle));
     }
 
+    /** 
+     * Raketa sa otáča do ľavej strany.
+    */
     public void rotateLeft()
     {
         angle = angle - 3;
     }
 
+    /** 
+     * Raketa sa otáča do pravej strany.
+    */
     public void rotateRight()
     {
         angle = angle + 3;

@@ -2,6 +2,10 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 
+/**
+ * V tejto triede sa vytvorí terén a raketa, ktorá sa ovláda cez
+ * triedu Lander. 
+*/
 public class GamePanel extends JPanel implements ActionListener, KeyListener
 {
     Lander lander = new Lander();
@@ -13,6 +17,10 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener
     boolean right = false;
     boolean up = false;
 
+    /** 
+     * V konštruktore sa vytvorí časovač a nastavíme aby táto
+     * trieda zachytávala stlačenie kláves.
+    */
     public GamePanel()
     {
         setFocusable(true);
@@ -22,7 +30,10 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener
         timer.start();
     }
 
-    // vola sa kazdych 20 ms
+    /** 
+     * Každých 20ms kontroluje či hra stále beží a zavolá
+     * príslušnú akciu ku stalčenej klávese.
+    */
     public void actionPerformed(ActionEvent e)
     {
         if (lander.alive && !lander.landed)
@@ -41,15 +52,17 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener
         repaint();
     }
 
+    /** 
+     * Kontrola či raketa neodletela mimo obrazovky a či sa raketa
+     * dotkla zeme a splnila podmienky na úspešne pristátie.
+    */
     public void checkLanding()
     {
-        // vyletel mimo obrazovky
         if (lander.x < 0 || lander.x > 800 || lander.y < 0)
         {
             lander.alive = false;
         }
 
-        // dotkol sa zeme (spodok rakety je y + 10)
         if (lander.y + 10 >= terrain.getSurfaceY((int) lander.x))
         {
             boolean pomaly = Math.abs(lander.yVel) < 2 && Math.abs(lander.xVel) < 1;
@@ -63,23 +76,22 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener
         }
     }
 
+    /** 
+     * Vykresľuje cele plátno a raketu vždy pri volaní metódy repaint()
+    */ 
     public void paintComponent(Graphics g)
     {
         super.paintComponent(g);
 
-        // pozadie
         g.setColor(Color.BLACK);
         g.fillRect(0, 0, getWidth(), getHeight());
 
-        // zem
         terrain.draw(g);
 
-        // raketa (otocena podla uhla)
         Graphics2D g2 = (Graphics2D) g.create();
         g2.translate(lander.x, lander.y);
         g2.rotate(Math.toRadians(lander.angle));
 
-        // plamen z motora
         if (up && lander.alive && !lander.landed)
         {
             g2.setColor(Color.ORANGE);
@@ -96,7 +108,6 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener
         g2.fillRect(-10, -10, 20, 20);
         g2.dispose();
 
-        // texty
         g.setColor(Color.WHITE);
         g.drawString("Rychlost: " + (int) (lander.yVel * 10) / 10.0, 10, 20);
         g.drawString("Sipky: lietanie, R: restart", 10, 40);
@@ -108,6 +119,9 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener
             g.drawString("GAME OVER!", 350, 50);
     }
 
+    /** 
+     * Táto metóda je vyvolaná v momente keď je stlačená klávesa.
+    */ 
     public void keyPressed(KeyEvent e)
     {
         if (e.getKeyCode() == KeyEvent.VK_LEFT)
@@ -117,7 +131,6 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener
         if (e.getKeyCode() == KeyEvent.VK_UP)
             up = true;
 
-        // restart hry (novy lander aj novy teren)
         if (e.getKeyCode() == KeyEvent.VK_R)
         {
             lander = new Lander();
@@ -125,6 +138,9 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener
         }
     }
 
+    /** 
+     * Táto metóda je vyvolaná v momente keď je klávesa pustená.
+    */
     public void keyReleased(KeyEvent e)
     {
         if (e.getKeyCode() == KeyEvent.VK_LEFT)
@@ -135,6 +151,9 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener
             up = false;
     }
 
+    /** 
+     * Prázdna metoda pretože ju rozhranie KeyListener vyžaduje.
+    */
     public void keyTyped(KeyEvent e)
     {
     }

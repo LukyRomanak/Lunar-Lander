@@ -2,13 +2,18 @@ import java.util.Random;
 import java.awt.Graphics;
 import java.awt.Color;
 
-public class Terrain
-{
+/** 
+* Táto trieda vykresľuje náhodne terén.
+*/
+public class Terrain {
     private int[] ground;
     private int platformCenter;
     private int platformWidth;
     private int platformHeight;
 
+    /** 
+     * Konštruktor vytvorí a vygeneruje náhody terén.
+    */
     public Terrain()
     {
         this.ground = new int[800];
@@ -45,6 +50,9 @@ public class Terrain
             }
         }
 
+    /** 
+     * Zistí súradnicu Y.
+    */
     public int getSurfaceY(int x){
         if(x <0){
             x = 0;
@@ -56,11 +64,17 @@ public class Terrain
         return ground[x];
     }
     
+    /** 
+     * Zisťuje či je raketa v oblasti povrchu.
+    */
     public boolean isOnPlatform(int x){
         return x>= platformCenter - platformWidth / 2 &&
                 x <=platformCenter + platformWidth /2;
     }
     
+    /** 
+     * Vráti výšku plochy.
+    */
     public int getHeight(int x){
         if(x < 0)
             x = 0;
@@ -71,6 +85,9 @@ public class Terrain
         return ground[x];
     }
 
+    /** 
+     * Nakreslí zem a plošinu na pristávanie rakety.
+    */
     public void draw(Graphics g){
         g.setColor(Color.GRAY);
         for(int i =0; i < ground.length - 1; i++){
@@ -81,17 +98,25 @@ public class Terrain
                     platformCenter + platformWidth / 2, ground[platformCenter]);
     }
     
+    /** 
+     * Získa stred platformy.
+    */
     public int getPlatformCenter()
     {
         return platformCenter;
     }
 
+    /** 
+     * Získa šírku platformy.
+    */
     public int getPlatformWidth(){
         return platformWidth;
     }
     
+    /** 
+     * Získa výšku platformy.
+    */
     public int getPlatformHeight(){
         return platformHeight;
     }
-    
 }
